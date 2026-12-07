@@ -1,0 +1,3 @@
+kind: 'Security'
+body: 'raised the `cross-spawn` resolution from `^7.0.6` to `^7.1.2`, clearing the three Windows command and argument injection advisories (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f) that failed `yarn npm audit` through `eslint` `5.16.0`'
+time: '2026-12-07T18:30:21.691641458Z'

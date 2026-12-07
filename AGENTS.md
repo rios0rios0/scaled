@@ -33,10 +33,8 @@ Single command: `scaled start <service> [--build] [--containers <n>] [--set-env 
 
 ## Conventions
 
-- ESLint extends `airbnb-typescript/base` with overrides: `class-methods-use-this`, `no-await-in-loop`, `no-restricted-syntax`, `no-continue` all disabled.
-- Strict TypeScript (`tsconfig.json`). Target ES2017, output to `lib/`.
 - `README.md` is maintained by hand. `prepack` and `version` run `oclif-dev readme`, but the README has no oclif `<!-- usage -->` / `<!-- commands -->` markers, so that step changes nothing.
-- Commits follow [Conventional Commits](https://www.conventionalcommits.org/) per the project's [Git Flow guide](https://github.com/rios0rios0/guide/wiki/Life-Cycle/Git-Flow).
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org/) per the project's [Git Flow guide](https://github.com/rios0rios0/guide/wiki/Git-Flow).
 
 ## CI
 

@@ -14,10 +14,15 @@ The npm package name is `@rios0rios0/scaled` and the CLI binary is `scaled`.
 
 ```
 .github/
+  skills/
+    code-review/SKILL.md  # PR/diff review skill for this repository
   workflows/
+    claude-mention.yaml   # Claude on @-mentions (delegates to rios0rios0/pipelines)
+    claude-review.yaml    # Claude PR review (delegates to rios0rios0/pipelines)
     default.yaml          # CI/CD pipeline (delegates to rios0rios0/pipelines)
 bin/
   run                     # CLI entry-point script
+  run.cmd                 # Windows CLI entry-point script
 src/
   commands/
     start.ts              # The only CLI command; entry-point for `scaled start`
@@ -138,7 +143,7 @@ resolve — bumping to a brand-new release means waiting it out.
 6. `yarn test` — read the output; the script exits 0 even when tests fail.
 7. `yarn prepack` — verify the project builds cleanly.
 8. Test the CLI manually: `./bin/run start <service>`
-9. Commit following [Conventional Commits](https://www.conventionalcommits.org/) as described in the [Development Guide](https://github.com/rios0rios0/guide/wiki/Life-Cycle/Git-Flow).
+9. Commit following [Conventional Commits](https://www.conventionalcommits.org/) as described in the [Development Guide](https://github.com/rios0rios0/guide/wiki/Git-Flow).
 10. Open a pull request against `main`.
 
 ---
@@ -151,10 +156,10 @@ resolve — bumping to a brand-new release means waiting it out.
   - `no-restricted-syntax`: off
   - `no-continue`: off
 - **TypeScript:** Strict mode is enabled (`"strict": true` in `tsconfig.json`). Target is ES2017, output to `lib/`.
-- **Imports:** Use named imports where possible. Avoid default re-exports unless the oclif convention requires it.
+- **Exports:** `airbnb-typescript/base` enables `import/prefer-default-export`, so a module with a single export uses a default export (`ServiceManager`, `Resolver`, `LocalResolver`, `Start`). Where a single named export is kept, the rule is disabled inline (`src/helpers/sqs.ts`, `src/helpers/display.ts`, the report services). The only default re-export is the oclif entry point in `src/index.ts`.
 - **Types:** Shared types and domain types live in `src/types.ts` and domain entities respectively. Avoid `any`.
 - **README:** Maintained by hand. `prepack` and `version` run `oclif-dev readme`, but `README.md` has no oclif `<!-- usage -->` / `<!-- commands -->` markers, so that step leaves it unchanged.
-- **Commit messages:** Follow the project's [Git Flow guide](https://github.com/rios0rios0/guide/wiki/Life-Cycle/Git-Flow) (Conventional Commits style).
+- **Commit messages:** Follow the project's [Git Flow guide](https://github.com/rios0rios0/guide/wiki/Git-Flow) (Conventional Commits style).
 
 ---
 
@@ -182,7 +187,7 @@ Use `yarn add <package>` / `yarn add -D <package>`. Re-run `yarn prepack` to ver
 
 | Problem | Fix |
 |---|---|
-| `./bin/run` reports missing module | Run `yarn prepack` to compile TypeScript |
+| `./bin/run` reports missing module | Run `yarn build` to compile TypeScript into `lib/` (`yarn install` first if dependencies are missing) |
 | ESLint errors on TypeScript files | Run `yarn lint:fix`; check `parserOptions.project` points to `tsconfig.json` |
 | Docker tool not found | Ensure Docker and Docker Compose are installed and the daemon is running |
 | SQS errors / report step never finishes | The CLI polls the endpoint hard-coded in `src/helpers/sqs.ts` (`http://localhost:9999`, region `us-east-1`; `AWS_REGION` is not read) for a `reports` queue. Check the tool's LocalStack `sqs` container is up and reachable there; LocalStack accepts any non-empty AWS credentials. |
