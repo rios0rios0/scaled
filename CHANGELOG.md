@@ -22,6 +22,16 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-09
+
+### Changed
+
+- refreshed `AGENTS.md`, `.github/copilot-instructions.md`, and `CONTRIBUTING.md`: corrected the Git Flow guide links to the flat `wiki/Git-Flow` page, replaced the named-import rule with the `import/prefer-default-export` convention the lint config enforces, listed the Claude workflows, the code-review skill, and `bin/run.cmd` in the repository tree, pointed the missing-module fix at `yarn build`, dropped the lint and TypeScript settings `AGENTS.md` repeated from their config files, and updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
+### Security
+
+- raised the `cross-spawn` resolution from `^7.0.6` to `^7.1.2`, clearing the three Windows command and argument injection advisories (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f) that failed `yarn npm audit` through `eslint` `5.16.0`
+
 ## [0.4.3] - 2026-11-04
 
 ### Changed
