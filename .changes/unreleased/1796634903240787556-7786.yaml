@@ -1,3 +1,0 @@
-kind: 'Changed'
-body: 'refreshed `AGENTS.md`, `.github/copilot-instructions.md`, and `CONTRIBUTING.md`: corrected the Git Flow guide links to the flat `wiki/Git-Flow` page, replaced the named-import rule with the `import/prefer-default-export` convention the lint config enforces, listed the Claude workflows, the code-review skill, and `bin/run.cmd` in the repository tree, pointed the missing-module fix at `yarn build`, dropped the lint and TypeScript settings `AGENTS.md` repeated from their config files, and updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`'
-time: '2026-12-07T09:15:03.240707045Z'
