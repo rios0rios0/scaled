@@ -143,7 +143,7 @@ resolve — bumping to a brand-new release means waiting it out.
 6. `yarn test` — read the output; the script exits 0 even when tests fail.
 7. `yarn prepack` — verify the project builds cleanly.
 8. Test the CLI manually: `./bin/run start <service>`
-9. Commit following [Conventional Commits](https://www.conventionalcommits.org/) as described in the [Development Guide](https://github.com/rios0rios0/guide/wiki/Git-Flow).
+9. Commit as described under **Commit messages** below and in the [Development Guide](https://github.com/rios0rios0/guide/wiki/Git-Flow).
 10. Open a pull request against `main`.
 
 ---
@@ -159,7 +159,7 @@ resolve — bumping to a brand-new release means waiting it out.
 - **Exports:** `airbnb-typescript/base` enables `import/prefer-default-export`, so a module with a single export uses a default export (`ServiceManager`, `Resolver`, `LocalResolver`, `Start`). Where a single named export is kept, the rule is disabled inline (`src/helpers/sqs.ts`, `src/helpers/display.ts`, the report services). The only default re-export is the oclif entry point in `src/index.ts`.
 - **Types:** Shared types and domain types live in `src/types.ts` and domain entities respectively. Avoid `any`.
 - **README:** Maintained by hand. `prepack` and `version` run `oclif-dev readme`, but `README.md` has no oclif `<!-- usage -->` / `<!-- commands -->` markers, so that step leaves it unchanged.
-- **Commit messages:** Follow the project's [Git Flow guide](https://github.com/rios0rios0/guide/wiki/Git-Flow) (Conventional Commits style).
+- **Commit messages:** `type(scope): message` in simple past tense, lowercase first word, no trailing period (e.g. `chore(bump): bumped version to 0.5.0`), per the project's [Git Flow guide](https://github.com/rios0rios0/guide/wiki/Git-Flow).
 
 ---
 

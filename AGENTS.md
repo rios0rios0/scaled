@@ -23,8 +23,7 @@ yarn test                 # mocha + nyc coverage (`.mocharc.json` loads TS specs
 TypeScript CLI built on oclif v1 (`@oclif/command`). Orchestrates security scanners (Nmap, Nikto, SQLMap) via Docker Compose.
 
 - **DDD layout**: `src/domain/` holds entities, repository contracts, and service interfaces. `src/infrastructure/` has concrete implementations. Business logic stays decoupled from I/O.
-- **Strategy pattern**: `src/resolver/strategy/` holds pluggable service resolvers behind `ResolverInterface`; only `LocalResolver` (local-filesystem lookup under `tools/`) is implemented today.
-- **Service builder**: `src/resolver/service-builder.ts` constructs `ServiceDefinition` objects (name + path to a tool directory under `tools/`).
+- **Strategy pattern**: `src/resolver/strategy/` holds pluggable service resolvers behind `ResolverInterface`; only `LocalResolver` (local-filesystem lookup under `./tools`, resolved against the current directory, so run the CLI from the repo root) is implemented today.
 - **Manager**: `src/manager/` (`ServiceManager`) runs `docker-compose` up/down and collects reports from the SQS `reports` queue. The Listr task list lives in `src/commands/start.ts`; its stop step is commented out, so `stop` runs only on SIGINT.
 - **Reports via SQS**: the CLI's SQS client targets the endpoint hard-coded in `src/helpers/sqs.ts` (LocalStack, region `us-east-1`). Each tool's compose file starts the `sqs` container, and the tool posts base64 results to the `reports` queue. `ServiceManager.report` always parses with `NMAPReportService`.
 - **Docker-first**: each scanner lives under `tools/<name>/` with its own `docker-compose.yml` (that exact name is hard-coded in `LocalResolver` and `ServiceManager`). Only `nmap` is populated today — `tools/nikto/` and `tools/sqlmap/` are empty placeholders. `LocalResolver` resolves a service only when `tools/<name>/docker-compose.yml` exists, so `scaled start nikto` / `sqlmap` currently fail with `Service '<name>' not found.`
@@ -34,7 +33,7 @@ Single command: `scaled start <service> [--build] [--containers <n>] [--set-env 
 ## Conventions
 
 - `README.md` is maintained by hand. `prepack` and `version` run `oclif-dev readme`, but the README has no oclif `<!-- usage -->` / `<!-- commands -->` markers, so that step changes nothing.
-- Commits follow [Conventional Commits](https://www.conventionalcommits.org/) per the project's [Git Flow guide](https://github.com/rios0rios0/guide/wiki/Git-Flow).
+- Commit subjects are `type(scope): message` in simple past tense, lowercase first word, no trailing period (e.g. `chore(bump): bumped version to 0.5.0`), per the project's [Git Flow guide](https://github.com/rios0rios0/guide/wiki/Git-Flow).
 
 ## CI
 
